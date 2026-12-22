@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>FGC Reality 0.1</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true">◈</span><div><strong>FGC REALITY</strong><small>FGC STUDIOS · 0.1</small></div></div>
+    <div class="status"><span id="cameraDot" class="dot"></span><span id="cameraStatus">Câmera desligada</span><span id="aiStatus" class="ai">IA inativa</span></div>
+  </header>
+  <section id="stage" aria-label="Visualização de realidade aumentada">
+    <canvas id="view" aria-label="Imagem da câmera e interface virtual"></canvas>
+    <video id="camera" playsinline muted autoplay></video>
+    <div id="welcome">
+      <div class="welcome-card">
+        <div class="emblem" aria-hidden="true">◈</div>
+        <div class="eyebrow">FGC STUDIOS / REALITY LAB</div>
+        <h1>Seu mundo.<br><span>Novas possibilidades.</span></h1>
+        <p>Experimente controles virtuais com a câmera traseira e gestos de pinça. Segure o celular na horizontal para começar.</p>
+        <button id="start" class="primary">Ativar câmera e IA <span>→</span></button>
+        <button id="demo" class="secondary">Experimentar sem câmera</button>
+        <p class="fine">Protótipo experimental. Faça os testes sentado, sem caminhar com o celular no suporte. A imagem duplicada não possui profundidade real.</p>
+      </div>
+    </div>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+  </section>
+  <footer id="toolbar">
+    <div class="controls">
+      <button id="mode" aria-pressed="false">◫ Óculos</button>
+      <button id="full">⛶ Tela cheia</button>
+      <button id="settings" aria-expanded="false">⚙ Ajustes</button>
+      <button id="stop" disabled>■ Parar</button>
+    </div>
+    <div class="metrics"><span id="fps">0 FPS</span><span id="tracking">0 mãos</span><span id="rate">IA 0 Hz</span></div>
+  </footer>
+  <aside id="drawer" hidden>
+    <div class="drawer-heading"><h2>Ajustes</h2><button id="closeSettings" aria-label="Fechar ajustes">×</button></div>
+    <label for="offset">Separação horizontal <output id="offsetValue">0</output></label>
+    <input id="offset" type="range" min="-8" max="8" step="0.5" value="0">
+    <small>Deslocamento em % da largura de cada olho. Só no modo óculos; não é medição de IPD.</small>
+    <label for="sensitivity">Sensibilidade da pinça <output id="sensitivityValue">0,27</output></label>
+    <input id="sensitivity" type="range" min="0.15" max="0.42" step="0.01" value="0.27">
+    <label class="check"><input id="bones" type="checkbox" checked> Mostrar pontos e conexões</label>
+    <label class="check"><input id="mirror" type="checkbox"> Espelhar imagem (opcional)</label>
+    <label for="quality">Frequência máxima da IA</label>
+    <select id="quality"><option value="15">Econômico (15 Hz)</option><option value="20" selected>Equilibrado (20 Hz)</option><option value="30">Rápido (30 Hz)</option></select>
+    <button id="reset" class="secondary">Restaurar ajustes</button>
+    <button id="retry" class="secondary" hidden>Recarregar IA</button>
+  </aside>
+</main>
+<noscript>Ative JavaScript para usar o FGC Reality.</noscript>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
