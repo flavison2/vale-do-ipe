@@ -28,7 +28,7 @@ export class PCLink{
     const headers={};if(token)headers.Authorization='Bearer '+token;
     if(body!==undefined)headers['Content-Type']='application/json';
     const res=await fetch('/api/'+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),
-      credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});
+      mode:'same-origin',referrerPolicy:'same-origin',credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});
     return res;
   }
   async pair(pin){

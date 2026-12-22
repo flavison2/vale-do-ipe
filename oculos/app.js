@@ -1,5 +1,5 @@
 import {pinchRatio,nextPinch,cameraRect,mapPoint,hitTest} from './gestures.js';
-import {PCLink,fitScreen,screenPoint,isLocalServer} from './pc.js?v=03';
+import {PCLink,fitScreen,screenPoint,isLocalServer} from './pc.js?v=031';
 const $=id=>document.getElementById(id);
 const canvas=$('view'),ctx=canvas.getContext('2d',{alpha:true}),video=$('camera'),rightVideo=$('cameraRight');
 const CDN='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
