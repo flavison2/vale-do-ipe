@@ -1,46 +1,47 @@
-# FGC Reality 0.1 — FGC Studios
+# FGC Reality 0.2 — FGC Studios
 
-Protótipo de realidade aumentada por vídeo, em português, para o Galaxy A34 5G e outros celulares Android com Chrome recente. Não requer Firebase, servidor próprio, instalação de APK ou treinamento de IA.
+Atualização experimental de desempenho e interação. Baseada na versão 0.1 já testada no Samsung Galaxy A34: 19–21 FPS sem mãos e cerca de 9 FPS com mãos.
 
-## Publicar no GitHub Pages
-1. Extraia o ZIP no computador.
-2. Crie um repositório público no GitHub, por exemplo `fgc-reality`.
-3. Envie **os arquivos dentro da pasta** (index.html, style.css, app.js, gestures.js, README.md e .nojekyll) à raiz do repositório. Não envie apenas o ZIP.
-4. Em Settings > Pages, escolha Deploy from a branch, branch main, pasta /(root), e Save.
-5. Após o deploy, abra pelo Chrome do celular o endereço mostrado em Pages, normalmente https://SEU-USUARIO.github.io/fgc-reality/. Mantenha HTTPS habilitado.
-6. Gire o celular na horizontal, toque em Ativar câmera e IA e permita a câmera. Aguarde carregar o modelo.
+## Atualizar o GitHub Pages
+1. Extraia este ZIP.
+2. No repositório usado na versão 0.1, envie os arquivos extraídos à raiz, substituindo os antigos. Inclua o novo ai-worker.js. Preserve a versão anterior se quiser comparar.
+3. Aguarde o deploy do GitHub Pages. Abra o endereço HTTPS no Chrome do celular e recarregue a página. Confira se aparece "0.2" no topo.
+4. Não abra o HTML por file://; a câmera e o Worker precisam de um contexto web compatível. Para testar no PC, execute python -m http.server 8000 e abra http://localhost:8000.
+5. O MediaPipe 0.10.21 e o modelo Hand Landmarker continuam carregados por jsDelivr e Google Storage; não é necessário servidor próprio. A imagem é processada localmente pelo sistema.
 
-## Testar no A34 (primeiro sem suporte)
-- Teste sentado, em um lugar imóvel e iluminado. Não use andando, dirigindo, subindo escadas ou perto de obstáculos; o vídeo pode atrasar/congelar e a visão periférica fica limitada.
-- Use a câmera traseira desobstruída. Mostre uma ou duas mãos a aproximadamente 30–60 cm da câmera, com os dedos visíveis.
-- O círculo azul indica o meio entre polegar e indicador. Aproxime os dois dedos para formar uma pinça dentro de um botão. Solte antes de selecionar novamente. Um círculo verde indica pinça.
-- Painel: pressione +1 para testar cliques. Alvos: selecione alvos que mudam de posição. Ajustes: alterne pontos, modo e separação.
-- O botão Óculos divide a imagem em duas cópias. Aplique Tela cheia e gire para horizontal; se o Chrome recusar o bloqueio de orientação, gire manualmente.
-- Ajustes: altere separação horizontal (0% inicialmente), sensibilidade, espelhamento, desenho de pontos e frequência de IA. A separação é deslocamento digital, não uma medida física de distância interpupilar. Pare se sentir desconforto.
-- O contador FPS mede a taxa de desenho da interface; IA Hz mede as inferências efetivamente concluídas. Não são a taxa da câmera nem medida de latência de ponta a ponta.
-- Parar libera a câmera e a IA. Mudar de aba ou sair da página também interrompe a sessão.
-- Experimentar sem câmera: sessão de demonstração com fundo em grade e botões por toque; nenhuma IA é simulada.
+## Teste comparativo no A34
+Faça sentado, sem suporte de óculos, no mesmo ambiente e iluminação da 0.1.
+1. Mantenha modo normal, qualidade Automática, resolução Automática, motor Web Worker e pontos ativados.
+2. Ative a câmera e IA. Aguarde o status mostrar "Worker GPU" ou "Worker CPU". Se aparecer "Principal GPU/CPU", a compatibilidade entrou em ação: o Worker não está ativo.
+3. Aguarde cinco segundos sem mãos e anote FPS, IA Hz e ms.
+4. Mostre uma mão durante dez segundos; anote as três métricas.
+5. Mostre duas mãos por dez segundos; anote as métricas.
+6. Entre em Alvos, faça pinças e observe a precisão. Para evitar que a palma retorne ao menu durante o teste, desative "Abrir menu com palma aberta", se necessário.
+7. Repita em modo óculos. Anote o motor (Worker GPU, Worker CPU ou Principal GPU/CPU), resolução e se aqueceu.
+8. Se quiser comparar, em Ajustes selecione o motor Compatibilidade e repita sem mãos e com mãos. Essa comparação não reproduz exatamente a 0.1 porque a composição de vídeo agora é diferente.
 
-## Solução de problemas
-- Câmera negada: no Chrome, abra permissões do site e permita câmera. Use HTTPS, não a prévia de um arquivo local. Feche outros apps usando a câmera.
-- IA não carrega: confirme acesso à internet (CDN jsDelivr e storage.googleapis.com). Abra Ajustes > Recarregar IA. A câmera continua funcionando sem a IA.
-- Se o celular aquecer ou ficar lento: selecione Econômico (15 Hz) e o modo normal. Faça pausas.
-- Se detectar poucas pinças: aumente um pouco a sensibilidade; se clicar por engano, reduza. Melhore a iluminação e mantenha as mãos dentro da imagem. Evite cruzá-las.
-- Se não localizar a mão em modo óculos: a imagem é recortada para preencher cada olho. Volte ao modo normal para calibrar.
-- Para testar no PC, dentro da pasta, execute `python -m http.server 8000` e acesse http://localhost:8000. Acesso via IP local HTTP do celular não é equivalente a localhost: use o GitHub Pages HTTPS.
+### Métricas
+- FPS: cadência de renderização da camada virtual, limitada a cerca de 30 FPS. O vídeo é composto diretamente pelo navegador; sua taxa real pode ser diferente.
+- IA Hz: número de resultados concluídos por segundo.
+- ms: tempo entre solicitar a captura para IA e receber o resultado (inclui captura, transferência, inferência e retorno; NÃO mede atraso total da câmera até os olhos).
+- Mãos: quantidade de mãos na última análise válida.
+- Auto: começa em 480 px na maior dimensão e até 15 Hz, pode ajustar para 320 px e 8–20 Hz. O navegador pode negociar a resolução de câmera solicitada (720p/30).
+- Worker processa um quadro por vez; captura seguinte só quando o anterior terminou. A versão compatível limita IA a 10 Hz na thread principal.
+- Resultado de IA parado por mais de 500 ms é descartado visualmente.
 
-## Implementação e arquivos
-- index.html: estrutura, controles e permissões iniciadas por botão.
-- style.css: layout responsivo, interface azul/preta/branca.
-- app.js: câmera 720p/30 solicitada (navegador pode negociar valores diferentes), renderização Canvas, duas mãos via MediaPipe Tasks Vision, GPU com fallback CPU, painel e alvos, configuração.
-- gestures.js: geometria, normalização da pinça, histerese e teste de colisão.
-- .nojekyll: publicação estática no GitHub Pages.
-- O MediaPipe 0.10.21 é carregado do jsDelivr, e o modelo Hand Landmarker float16 v1 do Google. Processamento de imagens no dispositivo; o código não envia quadros da câmera para servidor. O navegador faz requisições para carregar a biblioteca/modelo. Internet necessária para a carga inicial.
+## Novas interações experimentais
+- Mover janela: faça pinça no título da janela, mantenha fechada, mova a mão e solte.
+- Redimensionar: faça pinça com duas mãos dentro da janela, afaste/aproxime e solte. Não se aplica ao jogo de alvos.
+- Palma: mantenha os dedos estendidos por aproximadamente 0,65 s para voltar ao menu. É uma heurística, não classificação robusta da orientação da palma.
+- Movimento da cabeça: em Ajustes, toque em "Ativar movimento da cabeça"; olhe em frente e toque "Recentrar janela e sensores". Depois feche Ajustes e gire o celular lentamente. O painel se desloca usando os ângulos relativos da orientação do dispositivo. Não é ancoragem espacial real, e pode variar com a posição, navegador e orientação da tela.
+- Se alguma janela sair do lugar, use Recentrar. Desative o movimento da cabeça e a palma para comparar desempenho sem interferência.
 
-## Limitações
-Versão 0.1: a câmera fornece visão monocular, duplicada no modo óculos; não há estereoscopia verdadeira, correção para lentes, ancoragem no mundo, SLAM, giroscópio, rastreamento de cabeça, oclusão de objetos reais ou conexão com jogos no PC. Os painéis são fixos na tela e a pinça é uma heurística em 2D. Cruzamento de mãos, iluminação e recorte da imagem podem prejudicar a precisão. Não se promete 30 FPS no A34; a frequência da IA é limitada pelo desempenho real. Requer validação física no aparelho com sua versão do Chrome.
+## Segurança e limitações
+O modo óculos duplica uma imagem monocular. Não há visão estereoscópica real, correção de lentes, SLAM, rastreamento posicional ou oclusão. Não use caminhando, dirigindo, nas escadas ou em locais com obstáculos. Faça testes sentado, pare em caso de calor ou desconforto.
+Não há conexão com o PC ainda. A meta de 30 FPS é experimental e não garantida. Se a IA estiver lenta, escolha Econômico e 320 px; se as mãos pequenas não forem detectadas, escolha 640 px. O Worker pode não funcionar com a combinação navegador/WASM/GPU; o programa tenta CPU no Worker e então o motor principal. Recarregue a IA em Ajustes para tentar novamente.
 
-Referências:
-- https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web
-- https://developers.google.com/edge/api/mediapipe/js/tasks-vision.handlandmarker
-- https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+## Arquivos
+index.html, style.css, app.js e gestures.js: interface e lógica.
+ai-worker.js: inferência assíncrona com MediaPipe.
+.nojekyll: publicação estática.
+test-gestures.mjs e test-app.mjs: testes locais com Node recente (lógica e integração com simuladores, sem câmera real).
