@@ -7,7 +7,7 @@ self.onmessage=async ({data})=>{
     try{
       const {FilesetResolver,HandLandmarker}=await import(CDN+'/vision_bundle.mjs');
       const files=await FilesetResolver.forVisionTasks(CDN+'/wasm');
-      const opts={runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.55,minHandPresenceConfidence:.5,minTrackingConfidence:.5};
+      const opts={runningMode:'VIDEO',numHands:data.numHands===1?1:2,minHandDetectionConfidence:.55,minHandPresenceConfidence:.5,minTrackingConfidence:.5};
       let backend='GPU';
       try{detector=await HandLandmarker.createFromOptions(files,{...opts,baseOptions:{modelAssetPath:MODEL,delegate:'GPU'}});}
       catch(e){backend='CPU';detector=await HandLandmarker.createFromOptions(files,{...opts,baseOptions:{modelAssetPath:MODEL,delegate:'CPU'}});}

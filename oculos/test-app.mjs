@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 const noop=()=>{};
 const ctx=new Proxy({}, {get:(_,k)=>k==='createLinearGradient'?()=>({addColorStop:noop}):noop,set:()=>true});
-const els=new Map(),make=id=>({id,hidden:['drawer','notice','retry'].includes(id),textContent:'',value:'',firstChild:{textContent:''},style:{setProperty:noop},classList:{toggle:noop},setAttribute:noop,addEventListener:noop,getContext:()=>ctx,getBoundingClientRect:()=>({width:900,height:330,left:0,top:0}),play:async()=>{},pause:noop,videoWidth:1280,videoHeight:720,readyState:2,currentTime:0,width:0,height:0,srcObject:null});
+const els=new Map(),make=id=>({id,hidden:['drawer','pcDrawer','notice','retry'].includes(id),textContent:'',value:'',firstChild:{textContent:''},style:{setProperty:noop},classList:{toggle:noop},setAttribute:noop,addEventListener:noop,getContext:()=>ctx,getBoundingClientRect:()=>({width:900,height:330,left:0,top:0}),play:async()=>{},pause:noop,videoWidth:1280,videoHeight:720,readyState:2,currentTime:0,width:0,height:0,srcObject:null});
 const get=id=>{if(!els.has(id))els.set(id,make(id));return els.get(id)};
 globalThis.document={getElementById:get,createElement:()=>make('input'),addEventListener:noop};
 globalThis.window=globalThis;globalThis.addEventListener=noop;globalThis.isSecureContext=true;

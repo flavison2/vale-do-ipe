@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07111f">
-<title>FGC Reality 0.2</title>
+<title>FGC Reality 0.3</title>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <main id="app">
   <header id="topbar">
-    <div class="brand"><span class="logo" aria-hidden="true">◈</span><div><strong>FGC REALITY</strong><small>FGC STUDIOS · 0.2</small></div></div>
+    <div class="brand"><span class="logo" aria-hidden="true">◈</span><div><strong>FGC REALITY</strong><small>FGC STUDIOS · 0.3</small></div></div>
     <div class="status"><span id="cameraDot" class="dot"></span><span id="cameraStatus">Câmera desligada</span><span id="aiStatus" class="ai">IA inativa</span></div>
   </header>
   <section id="stage" aria-label="Visualização de realidade aumentada">
@@ -34,6 +34,7 @@
       <button id="mode" aria-pressed="false">◫ Óculos</button>
       <button id="full">⛶ Tela cheia</button>
       <button id="settings" aria-expanded="false">⚙ Ajustes</button>
+      <button id="pcButton">▣ PC</button>
       <button id="stop" disabled>■ Parar</button>
     </div>
     <div class="metrics"><span id="fps">0 FPS</span><span id="tracking">0 mãos</span><span id="rate">IA 0 Hz</span><span id="latency">— ms</span></div>
@@ -44,7 +45,7 @@
     <input id="offset" type="range" min="-8" max="8" step="0.5" value="0">
     <small>Deslocamento em % da largura de cada olho. Só no modo óculos; não é medição de IPD.</small>
     <label for="sensitivity">Sensibilidade da pinça <output id="sensitivityValue">0,27</output></label>
-    <input id="sensitivity" type="range" min="0.25" max="0.42" step="0.01" value="0.27">
+    <input id="sensitivity" type="range" min="0.15" max="0.42" step="0.01" value="0.27">
     <label class="check"><input id="bones" type="checkbox" checked> Mostrar pontos e conexões</label>
     <label class="check"><input id="mirror" type="checkbox"> Espelhar imagem (opcional)</label>
     <label for="quality">Frequência máxima da IA</label>
@@ -54,14 +55,27 @@
     <label for="engine">Motor de reconhecimento</label>
     <select id="engine"><option value="worker" selected>Web Worker (recomendado)</option><option value="main">Compatibilidade (thread principal)</option></select>
     <small id="engineInfo">A IA processa um quadro por vez, sem acumular fila.</small>
+    <label class="check"><input id="oneHand" type="checkbox"> Priorizar uma mão (reinicia IA)</label>
+    <label class="check"><input id="smooth" type="checkbox" checked> Suavizar visualização das mãos</label>
     <label class="check"><input id="palm" type="checkbox" checked> Abrir menu com palma aberta</label>
     <button id="head" class="secondary">Ativar movimento da cabeça</button>
     <button id="center" class="secondary">Recentrar janela e sensores</button>
     <button id="reset" class="secondary">Restaurar ajustes</button>
     <button id="retry" class="secondary" hidden>Recarregar IA</button>
   </aside>
+  <aside id="pcDrawer" hidden>
+    <div class="drawer-heading"><h2>Monitor do PC</h2><button id="pcClose" aria-label="Fechar">×</button></div>
+    <p id="pcHelp">Abra a FGC Reality pelo endereço HTTPS indicado no programa do computador e informe o código de 8 dígitos.</p>
+    <label for="pairCode">Código do PC</label>
+    <input id="pairCode" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="00000000">
+    <button id="pair" class="primary">Solicitar pareamento →</button>
+    <p id="pcMessage" role="status">Desconectado</p>
+    <button id="pcOpen" class="secondary" disabled>Mostrar monitor virtual</button>
+    <button id="pcDisconnect" class="secondary" disabled>Desconectar / cancelar</button>
+    <small>O mouse fica bloqueado até ser autorizado no PC e ativado no monitor virtual. F12 no Windows encerra a sessão.</small>
+  </aside>
 </main>
 <noscript>Ative JavaScript para usar o FGC Reality.</noscript>
-<script type="module" src="./app.js?v=02"></script>
+<script type="module" src="./app.js?v=03"></script>
 </body>
 </html>
